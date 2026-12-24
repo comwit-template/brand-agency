@@ -23,7 +23,7 @@ export function Cover({
   return (
     <picture>
       <source
-        media="(max-width: 800px)"
+        media="(max-width: 800px) and (orientation: portrait)"
         srcSet={set(phone)}
         sizes="100vw"
         width={phone.width}
