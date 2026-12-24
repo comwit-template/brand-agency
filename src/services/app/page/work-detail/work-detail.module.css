@@ -1,0 +1,191 @@
+.opening {
+  position: relative;
+  display: grid;
+  align-items: end;
+  gap: 0 4vw;
+  grid-template-columns: minmax(0, 1fr) min(44vw, 92svh);
+  overflow: hidden;
+  padding: clamp(20px, 2.6vw, 56px) var(--gutter) 0;
+}
+.opening[data-wide='true'] {
+  grid-template-columns: minmax(260px, 1fr) 66vw;
+}
+.name {
+  font-size: min(var(--word), 25vw, 46svh);
+  grid-column: 1 / -1;
+  margin-left: -0.05em;
+}
+/* 사진이 글자 아래쪽을 살짝 덮는다. */
+.opening picture {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: calc(min(var(--cover-lift, 7vw), 12svh) * -1);
+}
+.opening img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about {
+  display: grid;
+  gap: 22px;
+  grid-column: 1;
+  grid-row: 2;
+  justify-items: start;
+}
+.about dl {
+  display: grid;
+  font-size: 17px;
+  gap: 4px;
+}
+.about dl > div {
+  display: flex;
+  gap: 16px;
+}
+.about dt {
+  width: 3.6em;
+  flex-shrink: 0;
+  color: var(--mute);
+}
+.note {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.story {
+  display: grid;
+  gap: clamp(88px, 11vw, 220px);
+  padding: clamp(88px, 11vw, 220px) var(--gutter);
+}
+.story section {
+  display: grid;
+  align-items: start;
+  gap: 0 4vw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+}
+.story section > p {
+  max-width: 32em;
+  padding-top: 0.5em;
+}
+.story figcaption {
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.drafts {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, 1.7vw, 32px);
+  grid-column: 2;
+  margin-top: clamp(32px, 3.6vw, 72px);
+}
+.drafts figure {
+  max-width: min(100%, 62svh);
+  flex: 1;
+}
+.drafts img {
+  width: 100%;
+  height: auto;
+}
+.photos {
+  grid-column: 1 / -1;
+  margin-top: clamp(32px, 3.6vw, 72px);
+}
+
+/* 다음 작업도 같은 벽에 이어진다. */
+.next {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-top: 1px solid var(--hair);
+  padding: clamp(28px, 3vw, 60px) var(--gutter) clamp(24px, 2.4vw, 48px);
+}
+.next p {
+  font-size: min(var(--word), 20vw);
+  margin: 0.12em 0 0 -0.05em;
+}
+.next img {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  width: auto;
+  height: 74%;
+  transform: translateY(-50%);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .next:hover img {
+    transform: translateY(-50%) scale(1.05);
+  }
+}
+
+.missing {
+  display: grid;
+  min-height: 90svh;
+  align-content: center;
+  gap: 32px;
+  justify-items: start;
+  padding: 0 var(--gutter);
+}
+
+@media (max-width: 800px) {
+  .opening,
+  .opening[data-wide='true'] {
+    display: block;
+    padding-top: 16px;
+  }
+  .name {
+    font-size: min(var(--word) * 0.97, 40vw);
+  }
+  .opening picture {
+    display: block;
+    width: 88%;
+    margin: -5vw 0 0 auto;
+    box-shadow: 10px 18px 36px -12px #28333b59;
+  }
+  .about {
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .story {
+    gap: 84px;
+    padding-block: 84px;
+  }
+  .story section {
+    display: block;
+  }
+  .story section > p {
+    padding-top: 14px;
+  }
+  .drafts {
+    display: grid;
+    gap: 28px;
+  }
+  .drafts figure {
+    max-width: none;
+  }
+  /* 결과물은 화면 끝까지 넓게 본다. */
+  .photos,
+  .drafts {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .story figcaption {
+    padding: 0 var(--gutter);
+  }
+  .next p {
+    font-size: min(var(--word), 34vw);
+  }
+  .next {
+    padding-top: 20px;
+  }
+  .next p {
+    margin-top: 0.36em;
+  }
+  .next img {
+    top: 16px;
+    height: 88px;
+    transform: none;
+  }
+}

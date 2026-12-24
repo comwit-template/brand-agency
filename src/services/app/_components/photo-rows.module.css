@@ -1,0 +1,28 @@
+.rows {
+  --gap: clamp(14px, 1.7vw, 32px);
+  display: grid;
+  gap: calc(var(--gap) * 1.6);
+}
+.row {
+  display: flex;
+  width: min(100%, var(--sum) * 88svh);
+  gap: var(--gap);
+}
+.row > div {
+  flex-basis: 0;
+  min-width: 0;
+}
+.rows img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 800px) {
+  .rows {
+    gap: 36px;
+  }
+  .row {
+    display: grid;
+    width: 100%;
+    gap: 36px;
+  }
+}

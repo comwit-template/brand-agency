@@ -1,0 +1,87 @@
+.top {
+  display: grid;
+  align-items: end;
+  gap: 28px 6vw;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  padding: clamp(36px, 5.4vw, 112px) var(--gutter) clamp(36px, 4.4vw, 88px);
+}
+.top + picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.block {
+  display: grid;
+  gap: 32px 4vw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  padding: clamp(80px, 10vw, 200px) var(--gutter);
+}
+.services > div {
+  display: grid;
+  align-items: baseline;
+  border-top: 1px solid var(--hair);
+  gap: 4px 3vw;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  padding: clamp(20px, 1.9vw, 36px) 0;
+}
+.services > div:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.photos {
+  padding: 0 var(--gutter);
+}
+.people {
+  padding: clamp(80px, 10vw, 200px) var(--gutter);
+}
+.people ul {
+  display: grid;
+  margin-top: clamp(28px, 3.4vw, 68px);
+  gap: 40px clamp(12px, 1.4vw, 28px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.people img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.people strong,
+.people span {
+  display: block;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.people span {
+  color: var(--mute);
+  font-size: 16px;
+}
+
+@media (max-width: 800px) {
+  .top,
+  .block {
+    display: block;
+  }
+  .top p,
+  .services {
+    margin-top: 24px;
+  }
+  .services > div {
+    display: block;
+  }
+  /* 사람은 옆으로 넘겨 본다. */
+  .people ul {
+    display: flex;
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    padding: 0 var(--gutter);
+    scroll-padding: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .people li {
+    flex: 0 0 66vw;
+    scroll-snap-align: start;
+  }
+}
