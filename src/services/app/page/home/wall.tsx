@@ -21,13 +21,16 @@ export function Wall() {
   const still = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: wall, offset: ['start start', 'end end'] })
   const drift = useTransform(scrollYProgress, [0, 1], ['0%', '-46%'])
+  const fade = useTransform(scrollYProgress, [0.01, 0.05], [1, 0])
   return (
     <section ref={wall} className={styles.wall}>
       <div className={styles.back}>
         <motion.div className={styles.word} style={still ? undefined : { x: drift }}>
           <WallWord as="h1" text={hero.title} fill={146} />
         </motion.div>
-        <p className={cn(styles.intro, 'type-body')}>{hero.body}</p>
+        <motion.p className={cn(styles.intro, 'type-body')} style={{ opacity: fade }}>
+          {hero.body}
+        </motion.p>
         <div className={styles.light} />
       </div>
       <div className={styles.front}>

@@ -94,7 +94,7 @@
 }
 .spot[data-step='0'] .hung {
   --w: min(32vw, var(--room) * 0.75 * 0.72);
-  margin-left: 47%;
+  margin-left: 40%;
 }
 .spot[data-step='0'][data-wide='true'] .hung {
   --w: min(44vw, var(--room) * 0.76);
@@ -105,6 +105,12 @@
   left: var(--gutter);
   max-width: 17em;
   text-wrap: balance;
+}
+/* 넓은 화면에서는 벽에 남고, 휴대폰에서는 작업에 가리기 전에 사라진다. */
+@media (min-width: 801px) {
+  .intro {
+    opacity: 1 !important;
+  }
 }
 
 /* 뒤로 갈수록 커진다. */
