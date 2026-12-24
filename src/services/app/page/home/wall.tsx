@@ -21,7 +21,8 @@ export function Wall() {
   const still = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: wall, offset: ['start start', 'end end'] })
   const drift = useTransform(scrollYProgress, [0, 1], ['0%', '-46%'])
-  const fade = useTransform(scrollYProgress, [0.01, 0.05], [1, 0])
+  // 구간을 배열로 넘기면 브라우저의 스크롤 애니메이션으로 바뀌면서 구간 뒤에 다시 나타난다. 직접 셈한다.
+  const fade = useTransform(() => Math.min(1, Math.max(0, 1.25 - scrollYProgress.get() * 25)))
   return (
     <section ref={wall} className={styles.wall}>
       <div className={styles.back}>
