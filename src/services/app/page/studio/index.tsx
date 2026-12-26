@@ -1,11 +1,13 @@
 'use client'
 
 import { siteCopy } from '@/lib/site'
+import { sampleSite } from '@/lib/site-mode'
 import { Cover, PhotoRows, useContent } from '@/services/app/_components'
 import styles from './studio.module.css'
 
 export default function StudioPage() {
   const { studio } = useContent()
+  const showFrames = sampleSite && studio.people.length === 0
   return (
     <>
       <header className={styles.top}>
@@ -43,10 +45,12 @@ export default function StudioPage() {
           />
         </div>
       ) : null}
-      {studio.people.length ? (
-        <section className={styles.people}>
+      {studio.people.length || showFrames ? (
+        <section className={styles.people} aria-hidden={showFrames}>
           <h2 className="type-title">함께하는 사람</h2>
           <ul>
+            {showFrames &&
+              Array.from({ length: 5 }, (_, index) => <li key={index} className={styles.frame} />)}
             {studio.people.map(({ name, role, image }) => (
               <li key={name}>
                 <img

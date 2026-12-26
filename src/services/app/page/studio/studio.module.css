@@ -39,11 +39,24 @@
   gap: 40px clamp(12px, 1.4vw, 28px);
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
+.frame,
 .people img {
   width: 100%;
+  aspect-ratio: 3 / 4;
+}
+.frame {
+  border: 1px solid var(--hair);
+  background-color: color-mix(in srgb, var(--ink) 3%, transparent);
+  background-image: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 0.5px),
+    var(--hair) 50%,
+    transparent calc(50% + 0.5px)
+  );
+}
+.people img {
   height: auto;
   margin-bottom: 14px;
-  aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: 50% 25%;
 }
@@ -70,9 +83,15 @@
   .services > div {
     display: block;
   }
-  /* 사람은 옆으로 넘겨 본다. */
+  .people {
+    padding-bottom: 32px;
+  }
   .people ul {
     display: flex;
+    overflow: clip;
+  }
+  /* 실제 팀원 목록만 옆으로 넘긴다. */
+  .people:not([aria-hidden='true']) ul {
     margin-inline: calc(var(--gutter) * -1);
     overflow-x: auto;
     padding: 0 var(--gutter);
@@ -81,7 +100,7 @@
     scrollbar-width: none;
   }
   .people li {
-    flex: 0 0 66vw;
+    flex: 0 0 min(calc((100% - 24px) / 3), 150px);
     scroll-snap-align: start;
   }
 }
