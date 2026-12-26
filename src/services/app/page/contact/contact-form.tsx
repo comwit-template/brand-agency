@@ -169,33 +169,36 @@ export function ContactForm({ from }: { from: WorkView | null }) {
             }}
             className="size-6 rounded-none border-ink bg-white"
           />
-          {consent.label}
+          {sampleSite ? '미리보기 안내를 확인했습니다' : consent.label}
         </label>
         {errors.agreed ? (
           <p role="alert" className="mt-1 text-[15px] font-semibold text-destructive-strong">
-            {errors.agreed}
+            {sampleSite ? '미리보기 안내를 확인해 주세요.' : errors.agreed}
           </p>
         ) : null}
-        <dl className="mt-3 grid gap-1 text-[15px] leading-relaxed text-mute">
-          {consent.rows.map(([label, value]) => (
-            <div key={label} className="flex gap-3">
-              <dt className="w-[5.6em] shrink-0 font-bold">{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-2 text-[15px] text-mute">{consent.note}</p>
+        {sampleSite ? (
+          <p className="mt-2 text-[15px] text-mute">
+            실제로 접수되지 않습니다. 작성 내용은 이 브라우저에만 저장하며 사진은 전송하지 않습니다.
+          </p>
+        ) : (
+          <>
+            <dl className="mt-3 grid gap-1 text-[15px] leading-relaxed text-mute">
+              {consent.rows.map(([label, value]) => (
+                <div key={label} className="flex gap-3">
+                  <dt className="w-[5.6em] shrink-0 font-bold">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-[15px] text-mute">{consent.note}</p>
+          </>
+        )}
       </div>
 
       <div>
         {inquiry.error ? (
           <p role="alert" className="mb-3 text-[16px] font-bold text-destructive-strong">
             {inquiry.error}
-          </p>
-        ) : null}
-        {sampleSite ? (
-          <p className="mb-4 text-[16px] font-semibold">
-            견본 사이트예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.
           </p>
         ) : null}
         <Button
@@ -205,7 +208,9 @@ export function ContactForm({ from }: { from: WorkView | null }) {
           disabled={inquiry.isSending}
           className={cn(frameButton(), 'h-16 w-full text-[19px]')}
         >
-          {inquiry.isSending ? '보내는 중…' : form.submit}
+          {sampleSite
+            ? inquiry.isSending ? '확인 중…' : form.preview
+            : inquiry.isSending ? '보내는 중…' : form.submit}
         </Button>
       </div>
     </form>

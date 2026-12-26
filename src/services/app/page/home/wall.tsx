@@ -4,8 +4,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { firstWorks, HOME_WORKS, siteCopy, type WorkView } from '@/lib/site'
-import { cn } from '@/lib/utils'
-import { Cover, frameButton, useContent, WallWord } from '@/services/app/_components'
+import { Cover, useContent, WallWord } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import styles from './home.module.css'
 
@@ -21,30 +20,24 @@ export function Wall() {
   const still = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: wall, offset: ['start start', 'end end'] })
   const drift = useTransform(scrollYProgress, [0, 1], ['0%', '-46%'])
-  // 구간을 배열로 넘기면 브라우저의 스크롤 애니메이션으로 바뀌면서 구간 뒤에 다시 나타난다. 직접 셈한다.
-  const fade = useTransform(() => Math.min(1, Math.max(0, 1.25 - scrollYProgress.get() * 25)))
   return (
     <section ref={wall} className={styles.wall}>
       <div className={styles.back}>
         <motion.div className={styles.word} style={still ? undefined : { x: drift }}>
           <WallWord as="h1" text={hero.title} fill={146} />
         </motion.div>
-        <motion.p className={cn(styles.intro, 'type-body')} style={{ opacity: fade }}>
-          {hero.body}
-        </motion.p>
         <div className={styles.light} />
       </div>
       <div className={styles.front}>
+        <div className={styles.intro}>
+          <p className="type-body">{hero.body}</p>
+          {works.length ? (
+            <Link href="/works">{siteCopy.label.works} 모두 보기 ↗</Link>
+          ) : null}
+        </div>
         {works.map((item, index) => (
           <Hung key={item.id} work={item} index={index} last={index === HOME_WORKS - 1} />
         ))}
-        {works.length ? (
-          <div className={styles.more}>
-            <Link href="/works" className={frameButton({ tone: 'line' })}>
-              {siteCopy.label.works} 모두 보기
-            </Link>
-          </div>
-        ) : null}
       </div>
     </section>
   )
@@ -66,7 +59,8 @@ function Hung({ work, index, last }: { work: WorkView; index: number; last: bool
         <span className={styles.label}>
           <strong>{work.title}</strong>
           <span>{work.summary}</span>
-          {work.fictional ? <small>{siteCopy.work.fictional}</small> : null}
+          {index === 0 ? <span>{work.scope.join(' · ')}</span> : null}
+          {work.fictional ? <small>{work.field} · {siteCopy.work.fictional}</small> : <small>{work.field}</small>}
         </span>
       </Link>
     </div>

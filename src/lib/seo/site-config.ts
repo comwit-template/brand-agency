@@ -10,7 +10,7 @@ export const siteConfig = {
   /** Default title. */
   title: "NORTHROOM 노스룸 | 브랜드 디자인 스튜디오",
   /** Default description for search results and OG. */
-  description: "브랜드의 이름과 포장, 간판, 인쇄물을 한 벌로 디자인합니다.",
+  description: "브랜드 이름을 짓고 로고부터 포장, 간판, 인쇄물까지 디자인합니다.",
   /** OG image path: public/og.png (recommended: 1200×630). */
   ogImage: "/og.png",
   /** Content language/region (e.g. ko_KR, en_US). */

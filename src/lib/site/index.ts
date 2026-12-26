@@ -119,9 +119,9 @@ export function formatPhone(value: string) {
 export const inquirySchema = z.object({
   /** 보고 마음에 들어 한 작업. */
   workId: workId.nullable(),
-  services: z.array(z.string().trim().min(1).max(16)).min(1, '필요한 일을 골라 주세요.').max(8),
-  budget: z.string().trim().min(1, '예산을 골라 주세요.').max(16),
-  timing: z.string().trim().min(1, '시기를 골라 주세요.').max(16),
+  services: z.array(z.string().trim().min(1).max(16)).min(1, '작업 범위를 하나 이상 선택해 주세요.').max(8),
+  budget: z.string().trim().min(1, '예상 예산을 선택해 주세요.').max(16),
+  timing: z.string().trim().min(1, '희망 일정을 선택해 주세요.').max(16),
   company: z
     .string()
     .trim()
@@ -134,7 +134,7 @@ export const inquirySchema = z.object({
     .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
   email: z.union([z.literal(''), z.email('이메일 주소를 확인해 주세요.').max(100)]),
   note: optional(1000),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  agreed: z.literal(true, '개인정보 수집과 이용에 동의해 주세요.'),
 })
 export type InquiryInput = z.infer<typeof inquirySchema>
 

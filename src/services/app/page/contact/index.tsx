@@ -1,6 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { sampleSite } from '@/lib/site-mode'
 import { workId } from '@/lib/site'
 import { useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
@@ -18,10 +19,14 @@ export default function ContactPage() {
       <header>
         <h1 className="type-title">{contact.title}</h1>
         <p className="type-body">{contact.body}</p>
-        <address>
-          {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}
-          <a href={`tel:${company.phone}`}>{company.phone}</a>
-        </address>
+        {sampleSite ? (
+          <p className="font-semibold">현재 문의는 전송되지 않습니다. 실제 개인정보 대신 임의의 정보를 입력해 주세요.</p>
+        ) : (
+          <address>
+            {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}
+            <a href={`tel:${company.phone}`}>{company.phone}</a>
+          </address>
+        )}
       </header>
       {inquiry.sent ? (
         <ContactSent sent={inquiry.sent} onReset={inquiry.actions.reset} />

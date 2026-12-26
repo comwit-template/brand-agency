@@ -40,7 +40,7 @@ function Works() {
         </Link>
       </nav>
       {items.length === 0 ? (
-        <p className="type-heading">곧 작업을 올릴게요.</p>
+        <p className="type-heading">현재 공개한 작업이 없습니다.</p>
       ) : byName ? (
         <NameView works={items} />
       ) : (

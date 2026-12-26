@@ -48,17 +48,17 @@ function Opening({ item }: { item: WorkView }) {
         <p className="type-heading">{item.summary}</p>
         <dl>
           <div>
-            <dt>분야</dt>
+            <dt>업종</dt>
             <dd>{item.field}</dd>
           </div>
           <div>
-            <dt>만든 것</dt>
+            <dt>작업 범위</dt>
             <dd>{item.scope.join(', ')}</dd>
           </div>
         </dl>
         {item.fictional ? <p className={styles.note}>{words.fictionalNote}</p> : null}
         <Link href={`/contact?work=${item.id}`} className={frameButton({ tone: 'line' })}>
-          이런 작업 문의하기
+          이 작업을 참고해 문의
         </Link>
       </div>
     </header>
@@ -95,6 +95,9 @@ function Story({ item }: { item: WorkView }) {
       <section>
         <h2 className="type-title">{words.result}</h2>
         <p className="type-body">{item.result}</p>
+        <Link href={`/contact?work=${item.id}`} className={frameButton({ tone: 'line' })}>
+          이 작업을 참고해 문의
+        </Link>
         <div className={styles.photos}>
           <PhotoRows
             items={item.photos.map(({ label, image }) => ({
@@ -123,7 +126,7 @@ function Story({ item }: { item: WorkView }) {
 function WorkNotFound() {
   return (
     <div className={styles.missing}>
-      <h1 className="type-title">없는 작업이에요.</h1>
+      <h1 className="type-title">작업을 찾을 수 없습니다.</h1>
       <Link href="/works" className={frameButton({ tone: 'line' })}>
         {siteCopy.label.works} 보기
       </Link>
